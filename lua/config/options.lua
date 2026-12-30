@@ -25,12 +25,6 @@ if vim.env.SSH_TTY then
   vim.opt.clipboard = "unnamedplus"
 end
 
-vim.lsp.config("wgsl-analyzer", {
-  on_attach = function(client, bufnr)
-    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-  end,
-})
-vim.lsp.enable("wgsl-analyzer")
 -- vim.api.nvim_set_hl(0, "SidekickNormal", { fg = "#c0caf5", bg = "#1a1b26" })
 -- vim.api.nvim_set_hl(0, "SidekickNormalFloat", { fg = "#c0caf5", bg = "#1a1b26" })
 -- vim.api.nvim_set_hl(0, "SidekickBorder", { fg = "#1a1b26", bg = "#1a1b26" })

@@ -1,0 +1,7 @@
+[Unit]
+Description=Local code completion for Neovim
+
+[Service]
+WorkingDirectory=%h/.local/share/nvim-local-completion
+Environment=LD_LIBRARY_PATH=/opt/cuda/lib64
+ExecStart=%h/.local/share/nvim-local-completion/llama/llama-server --model qwen.gguf --host 127.0.0.1 --port 17861 --ctx-size 4096 --parallel 1 --n-gpu-layers all --sleep-idle-seconds 300 --no-webui
