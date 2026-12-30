@@ -18,6 +18,14 @@ require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+
+    -- Sidekick CLI integration
+    { import = "lazyvim.plugins.extras.ai.sidekick" },
+
+    -- Trying to get formatting to work
+    { import = "lazyvim.plugins.extras.lang.typescript" }, -- You likely have this
+    { import = "lazyvim.plugins.extras.lang.typescript.biome" }, -- Add this!
+
     -- import/override with your plugins
     { import = "plugins" },
   },
