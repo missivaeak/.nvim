@@ -6,6 +6,7 @@ return {
     config = function(_, opts)
       local dap = require("dap")
       local dapui = require("dapui")
+      require("config.dapui_request_guard").setup()
       dapui.setup(opts)
       dap.listeners.after.event_initialized["dapui_config"] = function()
         dapui.open()

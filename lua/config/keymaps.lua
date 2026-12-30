@@ -53,6 +53,11 @@ map("n", "<leader>fp", function()
       if not item then
         return
       end
+      -- Save before closing the tab or deleting its buffers.
+      local persistence = require("persistence")
+      if persistence.active() then
+        persistence.save()
+      end
       local previous_tab = vim.api.nvim_get_current_tabpage()
       vim.cmd.tabnew()
       vim.cmd.tcd(vim.fn.fnameescape(item.file))

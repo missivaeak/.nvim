@@ -7,17 +7,21 @@
 -- over SSH, since LazyVim only sets `clipboard=unnamedplus` for local sessions.
 -- Requires the terminal (and tmux, if used) to support OSC 52.
 if vim.env.SSH_TTY then
-  vim.g.clipboard = {
-    name = "OSC 52",
-    copy = {
-      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
-    },
-    paste = {
-      ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
-    },
-  }
+  local clipboard = { name = "OSC 52 (copy only)", copy = {}, paste = {} }
+  for _, reg in ipairs({ "+", "*" }) do
+    local contents = { {}, "v" }
+    local copy = require("vim.ui.clipboard.osc52").copy(reg)
+    clipboard.copy[reg] = function(lines, regtype)
+      contents = { lines, regtype }
+      copy(lines)
+    end
+    -- Keep internal pastes local so unsupported OSC 52 reads cannot block.
+    -- Paste external text using the terminal's paste shortcut instead.
+    clipboard.paste[reg] = function()
+      return contents
+    end
+  end
+  vim.g.clipboard = clipboard
   vim.opt.clipboard = "unnamedplus"
 end
 
@@ -27,8 +31,6 @@ vim.lsp.config("wgsl-analyzer", {
   end,
 })
 vim.lsp.enable("wgsl-analyzer")
--- Enable Sidekick's Copilot-LSP-powered Next Edit Suggestions.
-vim.g.sidekick_nes = true
 -- vim.api.nvim_set_hl(0, "SidekickNormal", { fg = "#c0caf5", bg = "#1a1b26" })
 -- vim.api.nvim_set_hl(0, "SidekickNormalFloat", { fg = "#c0caf5", bg = "#1a1b26" })
 -- vim.api.nvim_set_hl(0, "SidekickBorder", { fg = "#1a1b26", bg = "#1a1b26" })
